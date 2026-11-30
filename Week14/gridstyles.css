@@ -1,0 +1,224 @@
+:root {
+    --header-bg: lightblue;
+    --nav-bg: lightgreen;
+    --sidebar-bg: lightcoral;
+    --sidebar-content-bg: lightpink;
+    --main-bg: lightyellow;
+    --footer-bg: lightgray;
+    --nav-item-color: black; 
+}
+
+html {
+    box-sizing: border-box;
+    overflow-y: scroll;
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background-color: var(--header-bg);
+    grid-area: header;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.side-content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--sidebar-content-bg);
+    height: 100%;
+    width: 100%;
+    align-items: ;
+}
+
+.navigation {
+    background-color: var(--nav-bg);
+    grid-area: navigation;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--nav-item-color);
+    background-color: rgb(96, 161, 96);
+    border-radius: 5px;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg);
+    grid-area: sidebar;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.side-content {
+    text-align: center;
+    padding: -5px;
+}
+
+.main {
+    background-color: var(--main-bg);
+    grid-area: main;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.article-title {
+    text-decoration: underline;
+}
+
+.footer {
+    background-color: var(--footer-bg);
+    grid-area: footer;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    
+}
+
+
+.grid-container {
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    
+    /* Define the grid layout */
+    grid-template-rows: auto auto 1fr 1fr auto;
+    grid-template-columns: 200px 1fr 1fr;
+
+    grid-template-areas:
+        "header header header"
+        "navigation navigation navigation"
+        "sidebar main main"
+        "sidebar main main"
+        "footer footer footer";
+        gap: 0;
+
+}
+
+.header {grid-area: header;}
+
+#toggle-nav {
+    display: none;
+}
+
+#toggle-nav:checked ~ .navigation {
+    display: flex;
+}
+
+.navigation {grid-area: navigation;}
+.sidebar {grid-area: sidebar;}
+.main {grid-area: main;}
+.footer {grid-area: footer;}
+
+
+
+@media (max-width: 550px) {
+    .grid-container {
+        grid-template-rows: auto auto 1fr 1fr auto;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "navigation"
+            "main"
+            "main"
+            "main"
+            "sidebar"
+            "footer";
+    }
+    
+    .navigation {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        margin: 2px -10px 0 ;
+    }
+    
+    #toggle-nav:checked ~ .navigation {
+        max-height: 500px;
+        padding: 0.5rem;
+    }
+
+    .toggle-nav-label {
+    display: block;
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    z-index: 10;
+    cursor: pointer;
+    }
+
+    .toggle-nav-label span,
+    .toggle-nav-label span::before,
+    .toggle-nav-label span::after {
+        content: '';
+        display: block;
+        background: var(--nav-bg);
+        width: 100%;
+        height: 3px;
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .toggle-nav-label span {
+        position: relative;
+        top: 13px;
+    }
+
+    .toggle-nav-label span::before {
+        position: absolute;
+        top: -10px;
+    }
+
+    .toggle-nav-label span::after {
+        position: absolute;
+        top: 10px;
+    }
+}
