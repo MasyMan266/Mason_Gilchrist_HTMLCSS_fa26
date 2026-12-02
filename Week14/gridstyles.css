@@ -152,7 +152,7 @@ body, html {
 @media (max-width: 550px) {
     .grid-container {
         grid-template-rows: auto auto 1fr 1fr auto;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
         grid-template-areas:
             "header"
             "navigation"
