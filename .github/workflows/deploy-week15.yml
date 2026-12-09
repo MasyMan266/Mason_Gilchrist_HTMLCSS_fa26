@@ -32,7 +32,7 @@ jobs:
       - name: Upload week 15 artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "weeks/week-15"
+          path: "Mason_Gilchrist_HTMLCSS_fa26/Week15"
 
       - name: Deploy to GitHub Pages
         id: deployment
