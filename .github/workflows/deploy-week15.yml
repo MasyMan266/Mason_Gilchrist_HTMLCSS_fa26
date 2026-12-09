@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "weeks/week-15/**"
+      - "Mason_Gilchrist_HTMLCSS_fa26/Week15/**"
       - ".github/workflows/deploy-week15.yml"
 
 permissions:
