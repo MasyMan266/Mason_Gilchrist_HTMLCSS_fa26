@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "Mason_Gilchrist_HTMLCSS_fa26/Week15/**"
+      - "Week15/**"
       - ".github/workflows/deploy-week15.yml"
 
 permissions:
@@ -29,10 +29,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload week 15 artifact
+      - name: Upload Week 15 artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "Mason_Gilchrist_HTMLCSS_fa26/Week15"
+          path: "Week15"
 
       - name: Deploy to GitHub Pages
         id: deployment
