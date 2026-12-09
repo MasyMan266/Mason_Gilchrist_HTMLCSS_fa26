@@ -30,7 +30,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Upload Week 15 artifact
-        uses: actions/upload-pages-artifact@v5 /latest
+        uses: actions/upload-pages-artifact@v4
         with:
           path: "Week15"
 
