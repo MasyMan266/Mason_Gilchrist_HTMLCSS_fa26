@@ -55,6 +55,7 @@ p {
         "main main main aside"
         "main main main aside"
         "main main main aside"
+        "footer footer footer footer"
         "footer footer footer footer";
     gap: 0.3rem;
     width: 100%;
@@ -94,6 +95,14 @@ p {
     border: 2px solid var(--border-color);
     width: 100%;
     padding: 0.5rem;
+}
+
+.footer-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
 }
 
 /* Card Section */
@@ -146,6 +155,30 @@ p {
     justify-content: center;
     margin: 0 auto;
 }
+.aside-image-container {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+
+}
+
+aside picture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    min-height: 100px;
+}
+
+.footer-image-container {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
 
 h1 {
     margin: auto 0 auto 0;
@@ -252,7 +285,7 @@ nav ul {
     }
  
     .footer {
-        max-height: 100px;
+        max-height: 400px;
     }
 
     body {
